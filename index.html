@@ -616,8 +616,10 @@
   #quote .textarea{min-height:100px}
   #quote .quote-submit{min-height:56px;font-size:13px;white-space:normal}
   #quote .form-privacy{grid-column:1/-1;margin:-4px 0 0;color:#777;font-size:11px;line-height:1.55;text-align:center}
+  #quote .buyer-support-note{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 2px;padding:15px 17px;border:1px solid #ddd3bd;border-radius:12px;background:#fffaf0;color:#514a3f;font-size:13px;line-height:1.45}
+  #quote .buyer-support-note a{flex:none;color:#8b681d;font-weight:900;text-decoration:underline;text-underline-offset:3px}
   @media(max-width:992px){#quote .quote-info{position:static}#quote .quote-wrap{gap:44px}}
-  @media(max-width:600px){#quote .quote-form{padding:25px 20px;border-radius:26px}#quote .form-field,#quote .form-field-full{grid-column:1/-1}#quote .quote-info h2{font-size:42px}}
+  @media(max-width:600px){#quote .quote-form{padding:25px 20px;border-radius:26px}#quote .form-field,#quote .form-field-full{grid-column:1/-1}#quote .quote-info h2{font-size:42px}#quote .buyer-support-note{align-items:flex-start;flex-direction:column}}
 </style>  <link rel="stylesheet" href="/assets/site-logo-unified.css?v=20261113">
   <link rel="stylesheet" href="/assets/dual-inquiry.css?v=20261113">
 </head>
@@ -1875,6 +1877,7 @@
             <div class="form-grid">
               <p class="form-status" id="formStatus" role="status">Your inquiry is ready. WhatsApp will open with the details pre-filled; please tap Send to reach our packaging team.</p>
               <div class="form-intro"><strong>Start with four essentials</strong><span>No finished artwork is required. Size and extra requirements are optional at this stage.</span></div>
+              <div class="buyer-support-note"><span><strong>Not sure what information to prepare?</strong><br>Review MOQ, artwork, sampling and shipping guidance before sending your brief.</span><a href="/buyer-support/">Visit Buyer Support</a></div>
 
               <div class="form-field"><label class="field-label" for="contactMethod">Email or WhatsApp *</label><input class="field" id="contactMethod" type="text" name="Email or WhatsApp" placeholder="Your preferred contact" required></div>
               <div class="form-field"><label class="field-label" for="productName">What are you packaging? *</label><input class="field" id="productName" type="text" name="Product" placeholder="e.g. perfume, apparel or padel racket" required></div>
@@ -2133,3 +2136,4 @@
   <script src="/assets/js/dual-inquiry.js?v=20261113" defer></script>
 </body>
 </html>
+
