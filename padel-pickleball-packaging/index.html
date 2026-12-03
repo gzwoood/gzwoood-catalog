@@ -158,6 +158,17 @@
       .insert-copy { justify-content:center; padding:20px; }
     }
     @media (max-width:520px) { .insert-card, .insert-card:last-child { grid-template-columns:1fr; } .insert-card .insert-media, .insert-card:last-child .insert-media { min-height:0; height:auto; } .insert-card img, .insert-card:last-child img { min-height:0; height:210px; } }
+    .resource-section{padding:78px 0;border-top:1px solid var(--line)}
+    .resource-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:28px}
+    .resource-head h2{margin:6px 0 0;font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-.045em}
+    .resource-head>p{max-width:520px;margin:0;color:var(--muted);line-height:1.65}
+    .resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .resource-card{display:block;padding:24px;border:1px solid var(--line);border-radius:18px;background:#0b0b0e;text-decoration:none;transition:.2s ease}
+    .resource-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+    .resource-card small{display:block;margin-bottom:9px;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    .resource-card h3{margin:0 0 8px;font-size:20px;line-height:1.3}
+    .resource-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+    @media(max-width:760px){.resource-head{align-items:flex-start;flex-direction:column}.resource-grid{grid-template-columns:1fr}.resource-section{padding:58px 0}}
   </style>
   <script type="application/ld+json">
   {
@@ -239,7 +250,7 @@
   </article>
   <article class="product">
     <div class="product-image"><img src="../assets/padel-corrugated.webp" width="800" height="800" alt="Corrugated padel racket shipping box" loading="lazy" decoding="async"></div>
-    <div class="product-content"><small>CORRUGATED SHIPPING</small><h3>Corrugated Padel Racket Box</h3><p>Lightweight corrugated packaging for e-commerce shipping, designed to protect padel rackets during delivery.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Corrugated Cardboard</span></div></div><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20the%20Corrugated%20Padel%20Racket%20Box." target="_blank" rel="noopener noreferrer">Quote Corrugated Box</a></div>
+    <div class="product-content"><small>CORRUGATED SHIPPING</small><h3>Corrugated Padel Racket Box</h3><p>Lightweight corrugated packaging for e-commerce shipping, designed to protect padel rackets during delivery.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Corrugated Cardboard</span></div></div><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20the%20Corrugated%20Padel%20Racket%20Box." target="_blank" rel="noopener noreferrer">Quote Corrugated Box</a><a class="btn secondary" href="/products/corrugated-padel-racket-boxes/">View Details</a></div>
   </article>
   <article class="product">
     <div class="product-image"><img src="../assets/magnetic-padel-racket-box.webp" width="800" height="800" alt="Custom magnetic padel racket box with foam insert" loading="lazy" decoding="async"></div>
@@ -311,6 +322,15 @@
             <li>Sample timing, bulk production timing and order quantity.</li>
           </ul>
         </aside>
+      </div>
+    </section>
+    <section class="resource-section shell" aria-labelledby="padel-guides-title">
+      <div class="resource-head"><div><p class="eyebrow">PADEL PACKAGING GUIDES</p><h2 id="padel-guides-title">Plan the structure before requesting a quote.</h2></div><p>Use these buyer guides and production notes to compare protection, presentation, inserts and shipping volume before selecting a box structure.</p></div>
+      <div class="resource-grid">
+        <a class="resource-card" href="/blog/premium-padel-racket-packaging/"><small>Buyer guide</small><h3>How to Choose Premium Padel Racket Packaging</h3><p>Compare presentation level, inserts, materials and ordering details for a branded racket launch.</p></a>
+        <a class="resource-card" href="/blog/rigid-vs-corrugated-padel-racket-packaging/"><small>Structure comparison</small><h3>Rigid Box vs. Corrugated Padel Mailer</h3><p>Review protection, brand impact, freight volume and cost considerations before selecting a structure.</p></a>
+        <a class="resource-card" href="/blog/custom-padel-mailer-box/"><small>E-commerce packaging</small><h3>Custom Padel Mailer Boxes for Racket Brands</h3><p>Learn when a flat-packed corrugated mailer is the practical route for shipping and fulfillment.</p></a>
+        <a class="resource-card" href="/blog/pickleball-paddle-box-production/"><small>Production notes</small><h3>How We Assemble a Pickleball Paddle Box</h3><p>See original production photographs covering insert fitting, cleaning, inspection and protective packing.</p></a>
       </div>
     </section>
     <section class="faq shell" id="faq">
@@ -392,4 +412,5 @@
   </script>
 </body>
 </html>
+
 
