@@ -26,6 +26,60 @@
     return clean(field.value);
   }
 
+  // Home and Contact share one brief. Product-specific forms keep their own templates.
+  function setupBrief(form) {
+    var contact = form.elements.namedItem('Email or WhatsApp');
+    var country = form.elements.namedItem('Destination Country');
+    var quantity = form.elements.namedItem('Order Quantity');
+    var tip = form.querySelector('.quantity-tip');
+    var status = form.querySelector('[role="status"]');
+    function validate() {
+      var value = contact.value.trim();
+      var email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      var phone = /^\+?[\d\s().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ''));
+      contact.setCustomValidity(!value && !contact.value || email || phone ? '' : 'Enter an email address or a WhatsApp number with country code.');
+      country.setCustomValidity(country.value && !country.value.trim() ? 'Enter the delivery country.' : '');
+    }
+    function advise() {
+      var tier = quantity.value;
+      tip.textContent = !tier ? '' : tier === '100 pcs'
+        ? 'Trial orders are available for selected styles at a higher unit cost.'
+        : tier === '200–499 pcs'
+          ? 'Ask us to compare your quantity with 500 pieces for a lower unit cost.'
+          : 'Share your specifications for volume pricing.';
+      tip.hidden = !tier;
+    }
+    form.addEventListener('input', validate);
+    quantity.addEventListener('change', advise);
+    window.addEventListener('pageshow', function () { validate(); advise(); });
+    validate();
+    advise();
+
+    function value(name) { return form.elements.namedItem(name).value.trim(); }
+    function message() {
+      var rows = ['Hello GZ Woood, I would like to request a quote.', '', 'Packaging details',
+        'Type: ' + value('Product'), 'Quantity: ' + quantity.value];
+      var size = value('Product or Box Size');
+      var details = value('Project Details');
+      if (size) rows.push('Size: ' + size);
+      rows.push('Delivery to: ' + country.value.trim());
+      if (details) rows.push('', 'Requirements', details);
+      rows.push('', (contact.value.includes('@') ? 'Email: ' : 'WhatsApp: ') + contact.value.trim(), '', 'Thank you!');
+      return rows.join('\n');
+    }
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      if (status) status.classList.add('show');
+      window.open('https://wa.me/8613189018213?text=' + encodeURIComponent(message()), '_blank', 'noopener,noreferrer');
+    });
+    return function () {
+      if (status) status.classList.remove('show');
+      return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Packaging quote – ' + value('Product') + ' – ' + quantity.value)
+        + '&body=' + encodeURIComponent(message().replace(/\n/g, '\r\n'));
+    };
+  }
+
   function buildEmail(form) {
     var rows = [];
     var seen = Object.create(null);
@@ -59,6 +113,7 @@
     if (form.dataset.dualInquiryReady === 'true') return;
     var submit = form.querySelector('button[type="submit"], input[type="submit"]');
     if (!submit) return;
+    var briefEmail = form.hasAttribute('data-packaging-brief') ? setupBrief(form) : null;
 
     var wrapper = document.createElement('div');
     wrapper.className = 'dual-inquiry-actions';
@@ -78,7 +133,7 @@
     emailButton.dataset.formIndex = String(index);
     emailButton.addEventListener('click', function () {
       if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
-      window.location.href = buildEmail(form);
+      window.location.href = briefEmail ? briefEmail() : buildEmail(form);
     });
     wrapper.appendChild(emailButton);
 

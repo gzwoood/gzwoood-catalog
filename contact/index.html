@@ -21,6 +21,7 @@
   </style>
   <link rel="stylesheet" href="/assets/site-logo-unified.css?v=20261113">
   <link rel="stylesheet" href="/assets/dual-inquiry.css?v=20261117">
+<style>[data-packaging-brief] .quantity-tip{grid-column:1/-1;padding:10px 14px;border-left:3px solid #c9a34e;background:#fff8e8;color:#51411e;font:500 14px/1.5 system-ui,sans-serif}[data-packaging-brief] select{width:100%;min-width:0;text-overflow:ellipsis}[data-packaging-brief] textarea{font-family:inherit}</style>
 </head>
 <body>
   <header class="site-header">
@@ -66,7 +67,7 @@
     <section class="quick-quote" id="quote" aria-labelledby="quick-quote-title">
       <div class="quick-quote-copy">
         <p class="eyebrow">Quick project brief</p>
-        <h2 id="quick-quote-title">Get a more useful quote with <span class="gold">five essentials.</span></h2>
+        <h2 id="quick-quote-title">Get a more useful quote with <span class="gold">four essentials.</span></h2>
         <p>Tell us what you are packaging, the approximate quantity and destination. Size and extra requirements are optional at this stage.</p>
         <ul class="quote-points">
           <li>Practical structure and material recommendation</li>
@@ -75,14 +76,15 @@
         </ul>
         <div class="buyer-support-entry"><span><strong>Not sure what information to prepare?</strong>Review MOQ, artwork, sampling and shipping guidance first.</span><a href="/buyer-support/">Visit Buyer Support</a></div>
       </div>
-      <form class="quick-form" id="contactQuoteForm">
-        <p class="form-intro">Required fields are kept short so you can start without finished artwork.</p>
-        <div class="form-field"><label for="quoteContact">Email or WhatsApp *</label><input id="quoteContact" name="Email or WhatsApp" type="text" placeholder="Your preferred contact" required></div>
-        <div class="form-field"><label for="quoteProduct">What are you packaging? *</label><input id="quoteProduct" name="Product" type="text" placeholder="e.g. perfume, apparel, padel racket" required></div>
-        <div class="form-field"><label for="quoteQuantity">Order quantity *</label><select id="quoteQuantity" name="Order Quantity" required><option value="">Select quantity</option><option>100 pcs trial run — higher unit cost</option><option>200–499 pcs — standard MOQ</option><option>500–999 pcs — recommended value</option><option>1,000–2,999 pcs</option><option>3,000+ pcs</option><option>Not sure — need advice</option></select></div>
-        <div class="form-field"><label for="quoteCountry">Destination country *</label><input id="quoteCountry" name="Destination Country" type="text" placeholder="e.g. United States" autocomplete="country-name" required></div>
-        <div class="form-field full"><label for="quoteSize">Product or box size</label><input id="quoteSize" name="Product or Box Size" type="text" placeholder="Length × width × height + unit (optional)"></div>
-        <div class="form-field full"><label for="quoteDetails">Additional requirements</label><textarea id="quoteDetails" name="Project Details" placeholder="Box style, material, insert, finish, deadline or reference details..."></textarea></div>
+      <form class="quick-form" id="contactQuoteForm" data-packaging-brief method="post">
+        <p class="form-intro">Standard MOQ is 200 pieces per size and design. We recommend 500+ for better unit pricing.</p>
+        <div class="form-field"><label for="quoteContact">Email or WhatsApp *</label><input class="field" id="quoteContact" name="Email or WhatsApp" type="text" placeholder="Email or WhatsApp no." autocapitalize="none" spellcheck="false" required></div>
+        <div class="form-field"><label for="quoteProduct">Packaging type *</label><select class="field" id="quoteProduct" name="Product" required><option value="">Choose a style</option><option>Magnetic Rigid Boxes</option><option>Folding Magnetic Boxes</option><option>Drawer Boxes</option><option>Lid &amp; Base Boxes</option><option>Corrugated Mailer Boxes</option><option>Paper Bags</option><option>Other Packaging</option><option>Not sure – please recommend</option></select></div>
+        <div class="form-field"><label for="quoteQuantity">Order quantity *</label><select class="field" id="quoteQuantity" name="Order Quantity" aria-describedby="quantityTip" required><option value="">Select quantity</option><option value="100 pcs">100 pcs – Trial</option><option value="200–499 pcs">200–499 pcs</option><option value="500–999 pcs">500–999 pcs ★</option><option value="1,000–2,999 pcs">1,000–2,999 pcs</option><option value="3,000–4,999 pcs">3,000–4,999 pcs</option><option value="5,000–9,999 pcs">5,000–9,999 pcs</option><option value="10,000+ pcs">10,000+ pcs</option></select></div>
+        <div class="form-field"><label for="quoteCountry">Delivery country *</label><input class="field" id="quoteCountry" name="Destination Country" type="text" placeholder="e.g. Ireland" autocomplete="country-name" required></div>
+        <div class="quantity-tip" id="quantityTip" aria-live="polite" hidden></div>
+        <div class="form-field full"><label for="quoteSize">Size / dimensions (optional)</label><input class="field" id="quoteSize" name="Product or Box Size" list="sizeSuggestions" placeholder="e.g. 30 × 20 × 8 cm or multiple sizes"><datalist id="sizeSuggestions"><option value="Multiple sizes"></option><option value="Not sure yet"></option></datalist></div>
+        <div class="form-field full"><label for="quoteDetails">Additional requirements (optional)</label><textarea class="textarea" id="quoteDetails" name="Project Details" placeholder="What goes in the box? Include any logo, insert, delivery date or quantities by size."></textarea></div>
         <button class="button gold" type="submit">Send via WhatsApp</button>
       </form>
     </section>
@@ -164,25 +166,8 @@
       <a href="/">Back to homepage</a>
     </div>
   </footer>
-  <script>
-    (function(){
-      var form = document.getElementById('contactQuoteForm');
-      if (!form) return;
-      form.addEventListener('submit', function(event){
-        event.preventDefault();
-        if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
-        var rows = ['Hello GZ Woood Packaging, I would like a custom packaging quote.', ''];
-        form.querySelectorAll('input, select, textarea').forEach(function(field){
-          if (!field.value) return;
-          var label = form.querySelector('label[for="' + field.id + '"]');
-          rows.push((label ? label.textContent.replace(/\s*\*$/, '') : field.name) + ': ' + field.value.trim());
-        });
-        rows.push('', 'Page: ' + window.location.href);
-        window.open('https://wa.me/8613189018213?text=' + encodeURIComponent(rows.join('\n')), '_blank', 'noopener,noreferrer');
-      });
-    })();
-  </script>
-  <script src="/assets/js/dual-inquiry.js?v=20261117" defer></script>
+
+  <script src="/assets/js/dual-inquiry.js?v=20261214b" defer></script>
 </body>
 </html>
 
