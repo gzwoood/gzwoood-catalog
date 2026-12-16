@@ -4,7 +4,7 @@
   header.gw-mobile-header .gw-row {display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;width:100%!important;max-width:none!important;height:66px!important;min-height:0!important;padding:0 16px!important;gap:6px!important;margin:0!important;box-sizing:border-box}
   .gw-mobile-header .gw-row > :not(.gw-header-logo):not(#gw-toggle):not(#gw-dropdown) {display:none!important}
   .gw-row .gw-header-logo {margin:0!important}
-  #gw-toggle {display:grid!important;place-items:center;flex:none;width:44px;height:44px;padding:0;margin:0;border:1px solid #494641;border-radius:10px;background:#141414;color:white;cursor:pointer}
+  #gw-toggle {color-scheme:only dark;display:grid!important;place-items:center;flex:none;width:44px;height:44px;padding:0;margin:0;border:1px solid #494641;border-radius:10px;background:#141414;color:white;cursor:pointer}
   #gw-toggle span,#gw-toggle span::before,#gw-toggle span::after {display:block;position:relative;background:currentColor;width:23px;height:2px;border-radius:2px}
   #gw-toggle span::before,#gw-toggle span::after {content:"";position:absolute;left:0;top:-7px}
   #gw-toggle span::after {top:7px}
