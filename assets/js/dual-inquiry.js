@@ -80,6 +80,49 @@
     };
   }
 
+  function setupProductBrief(form) {
+    // Keep the fixed shortcut clear of the actual quote actions on small screens.
+    var shortcut = document.querySelector('a.btn.mobile, a.btn.mobile-cta');
+    if (shortcut && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        shortcut.style.visibility = entries[0].isIntersecting ? 'hidden' : '';
+      }).observe(form);
+    }
+    var product = form.dataset.product || clean(document.querySelector('h1').textContent);
+    var source = document.querySelector('link[rel="canonical"]').href;
+    var qty = form.querySelector('input[type="number"]');
+    var country = form.querySelector('[autocomplete="country-name"]');
+    var labels = {
+      fullName: 'Name', contactMethod: 'Email or WhatsApp', size: 'Size', boxSize: 'Size',
+      requiredDate: 'Delivery date', weight: 'Packed weight', paper: 'Paper', handle: 'Handle',
+      insert: 'Insert', structure: 'Structure', finish: 'Finish', finishInput: 'Finish',
+      projectDetails: 'Requirements', details: 'Requirements'
+    };
+    function message() {
+      var rows = ['Hello GZ Woood, I would like to request a quote.', '',
+        'Product: ' + product, 'Quantity: ' + qty.valueAsNumber + ' pcs',
+        'Delivery to: ' + country.value.trim()];
+      form.querySelectorAll('input, select, textarea').forEach(function (field) {
+        var value = field.value.trim();
+        if (!value || field.disabled || field === qty || field === country) return;
+        var label = field.labels.length ? fieldLabel(field) : labels[field.id];
+        if (field.id === 'contactMethod') label = value.includes('@') ? 'Email' : 'WhatsApp';
+        rows.push(label + ': ' + value);
+      });
+      rows.push('', 'Reference: ' + source, '', 'Thank you!');
+      return rows.join('\n');
+    }
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      window.open('https://wa.me/8613189018213?text=' + encodeURIComponent(message()), '_blank', 'noopener,noreferrer');
+    });
+    return function () {
+      return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Packaging quote – ' + product)
+        + '&body=' + encodeURIComponent(message().replace(/\n/g, '\r\n'));
+    };
+  }
+
   function buildEmail(form) {
     var rows = [];
     var seen = Object.create(null);
@@ -115,6 +158,7 @@
     if (!submit) return;
     var briefEmail = form.hasAttribute('data-packaging-brief') ? setupBrief(form) : null;
 
+    if (form.hasAttribute('data-product-brief')) briefEmail = setupProductBrief(form);
     var wrapper = document.createElement('div');
     wrapper.className = 'dual-inquiry-actions';
     wrapper.setAttribute('role', 'group');

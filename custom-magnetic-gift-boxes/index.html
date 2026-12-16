@@ -1068,16 +1068,16 @@
             <li>Ask about FSC paper, inserts, foil stamping and DDP options when needed.</li>
           </ul>
         </div>
-        <form class="quote-form" id="quoteForm">
+        <form method="post" data-product-brief class="quote-form" id="quoteForm">
           <input class="field" id="fullName" name="fullName" placeholder="Your name" autocomplete="name">
           <input class="field" id="contactMethod" name="contactMethod" placeholder="Email or WhatsApp" autocomplete="email">
-          <input class="field" id="quantity" name="quantity" placeholder="Quantity, e.g. 200 pcs / 500 pcs">
+          <input class="field" id="quantity" name="quantity" type="number" min="200" step="1" required aria-label="Quantity in pieces" placeholder="Quantity * (min. 200 pcs)">
           <input class="field" id="boxSize" name="boxSize" placeholder="Product or box size">
-          <input class="field" id="destination" name="destination" placeholder="Destination country">
+          <input class="field" id="destination" name="destination" required pattern=".*\S.*" autocomplete="country-name" aria-label="Destination country" placeholder="Destination country *">
           <input class="field" id="requiredDate" name="requiredDate" placeholder="Required delivery date">
           <textarea class="field" id="projectDetails" name="projectDetails" placeholder="Tell us your product, logo, material, insert and finishing needs"></textarea>
-          <button class="btn btn-primary" type="submit" style="width:100%;">Submit Inquiry on WhatsApp</button>
-          <p class="form-note" id="formStatus">WhatsApp will open with your inquiry details. Please tap Send to complete the request.</p>
+          <button class="btn btn-primary" type="submit" style="width:100%;">Send via WhatsApp</button>
+
         </form>
       </div>
     </section>
@@ -1133,34 +1133,7 @@
     ]
   }
   </script>
-  <script>
-    (function(){
-      var form = document.getElementById('quoteForm');
-      if (!form) return;
-      form.addEventListener('submit', function(event){
-        event.preventDefault();
-        var getValue = function(id) {
-          var field = document.getElementById(id);
-          return field && field.value ? field.value.trim() : '';
-        };
-        var message = [
-          'Hello GZ Woood Packaging, I would like a quote for custom magnetic gift boxes.',
-          '',
-          'Name: ' + getValue('fullName'),
-          'Email or WhatsApp: ' + getValue('contactMethod'),
-          'Quantity: ' + getValue('quantity'),
-          'Product or Box Size: ' + getValue('boxSize'),
-          'Destination Country: ' + getValue('destination'),
-          'Required Delivery Date: ' + getValue('requiredDate'),
-          'Project Details: ' + getValue('projectDetails'),
-          '',
-          'Page: ' + window.location.href
-        ].join('\n');
-        var whatsappUrl = 'https://wa.me/8613189018213?text=' + encodeURIComponent(message);
-        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      });
-    })();
-  </script>
-  <script src="/assets/js/dual-inquiry.js?v=20261113" defer></script>
+
+  <script src="/assets/js/dual-inquiry.js?v=20261216a" defer></script>
 </body>
 </html>
