@@ -520,6 +520,25 @@
       .spec:last-child { border-bottom: 0; }
       .hero-actions .btn { width: 100%; }
     }
+    .box-match { margin: 0 0 36px; background: #141414; color: #fafafa; border: 1px solid #40392b; border-radius: 16px; padding: clamp(16px, 3vw, 32px); }
+    .box-match h3 { color: #fff; margin: 0 0 18px; font-size: clamp(21px, 3vw, 28px); line-height: 1.25; }
+    .box-match table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: left; }
+    .box-match th, .box-match td { text-align: left; padding: 14px 14px 14px 0; border-top: 1px solid #383838; vertical-align: top; color: #ddd; font-size: 15px; line-height: 1.5; }
+    .box-match thead th { color: #ddbd72; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .box-match tr > :first-child { width: 26%; color: #fff; }
+    .box-match tr > :last-child { width: 29%; padding-right: 0; }
+    .box-match a { color: #edce88; text-decoration: underline; text-underline-offset: 4px; }
+    .box-match a:hover, .box-match a:focus-visible { color: #fff; }
+    .box-match .match-quote { border-top: 1px solid #383838; padding-top: 18px; margin: 0; color: #ddd; font-size: 15px; line-height: 1.6; }
+    #box-match { scroll-margin-top: 110px; }
+    @media(max-width: 740px) {
+      .box-match table, .box-match tbody, .box-match tr, .box-match td, .box-match tbody th { display: block; }
+      .box-match thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .box-match tbody tr { padding: 14px 0; border-top: 1px solid #383838; }
+      .box-match tbody tr > * { width: 100% !important; padding: 2px 0; border: 0; }
+      .box-match tbody th { font-size: 17px; }
+      .box-match tbody a { display: inline-block; padding: 8px 0; }
+    }
   </style>
   <link rel="stylesheet" href="/assets/site-logo-unified.css?v=20261113">
   <link rel="stylesheet" href="/assets/dual-inquiry.css?v=20261113">
@@ -549,7 +568,8 @@
           <h1>Custom Magnetic <span class="highlight">Gift Boxes</span></h1>
           <p class="hero-copy">Custom magnetic gift boxes for cosmetics, jewelry, fragrance, apparel, food gifts and premium retail sets. Choose the size, rigid board, wrapping paper, insert, logo and surface finish, with MOQ starting from 200 pcs.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#quote">Get a Quote on WhatsApp</a>
+            <a class="btn btn-primary" href="#quote">Get a Quote</a>
+            <a class="btn btn-outline" href="#box-match">Compare Box Styles</a>
             <a class="btn btn-outline" href="#options">View Custom Options</a>
           </div>
           <div class="stats" aria-label="Key order information">
@@ -609,6 +629,35 @@
           <h2>Magnetic Rigid Box Products</h2>
           <p>Short on storage space? Ask for a folding magnetic box. For a heavy glass set, send the packed weight and bottle dimensions so we can check the insert and lid clearance. <a href="#quote">Compare pricing for 200 and 500 boxes</a> using the same size and artwork.</p>
           <p>Explore the products currently grouped under Magnetic Rigid Boxes in the main Products menu. Each style can be customized in size, color, logo, insert and surface finishing.</p>
+        </div>
+        <div class="box-match" id="box-match">
+          <h3 id="box-match-title">Which magnetic box fits your product?</h3>
+          <table aria-labelledby="box-match-title">
+            <thead><tr><th scope="col">Box style</th><th scope="col">What to check before sampling</th><th scope="col">Product examples</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Rigid magnetic gift box</th>
+                <td>For a glass bottle set, check the tallest cap against the closed lid. Allow room for the satin and the support tray underneath.</td>
+                <td><a href="/products/luxury-cosmetic-gift-box-satin-insert/">Cosmetic set with satin lining</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Foldable magnetic box</th>
+                <td>Measure the handbag in its dust bag with the handles tucked in. Flat shipping saves storage space, but allow time for assembly.</td>
+                <td><a href="/products/luxury-womens-handbag-packaging-box/">Foldable handbag box</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Magnetic box with handles</th>
+                <td>For retail pickup, test the handles with the full gift set inside. Check that the attachment points clear the product.</td>
+                <td><a href="/products/magnetic-box-with-handle/">Handheld gift box</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Magnetic box with a fitted insert</th>
+                <td>For sports equipment, send the head profile and grip dimensions. Leave a finger recess so the buyer can lift the grip out easily.</td>
+                <td><a href="/products/custom-magnetic-golf-club-packaging-box/">Golf club with EVA insert</a><br><a href="/products/pickleball-paddle-packaging-boxes/">Pickleball paddle box</a></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="match-quote">Unsure which style to order? <a href="#quote">Request a quote by email or WhatsApp</a> with your product dimensions and quantity.</p>
         </div>
         <div class="category-product-grid">
 <article class="category-product-card" data-category="Wig Packaging" data-search="satin fabric inner magnetic box premium foldable flat shipping wig cosmetics beauty">
