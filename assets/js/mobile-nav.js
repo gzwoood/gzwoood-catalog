@@ -69,6 +69,7 @@
         "Custom Paper Bags",
         "/custom-paper-bags/"
       ],
+      ["Custom Box Inserts", "/custom-box-inserts/"],
       [
         "Other Packaging Items",
         "/other-packaging-items/"
