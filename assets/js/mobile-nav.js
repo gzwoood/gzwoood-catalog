@@ -41,6 +41,7 @@
     "Products",
     "/products/",
     [
+      ["Custom Rigid Boxes", "/custom-rigid-boxes/"],
       [
         "Magnetic Rigid Boxes",
         "/custom-magnetic-gift-boxes/"
