@@ -29,6 +29,7 @@
   }, true);
   document.addEventListener('submit', e => {
     const form = e.target;
+    if (form.querySelector('.online-quote') && !e.submitter?.closest('.dual-inquiry-actions')) return;
     if (form.dataset.dualInquiryReady && form.checkValidity()) {
       track('quote_handoff', { method: 'whatsapp', form_id: form.id });
     }

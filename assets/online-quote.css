@@ -1,0 +1,16 @@
+[data-packaging-brief] .online-quote {
+  grid-column:1/-1;width:100%;min-height:54px;padding:12px;border:0;
+  background:#d6b05b;color:#101010;border-radius:12px;
+  font:800 17px/1.3 Arial,sans-serif;cursor:pointer
+}
+.online-quote:hover{background:#ebc979}
+.online-quote:disabled{cursor:default;opacity:.83}
+.online-help,.online-feedback{grid-column:1/-1;font:14px/1.5 Arial,sans-serif;text-align:center}
+.online-help a{color:inherit;text-decoration:underline}
+.online-feedback:empty,.online-alternatives[hidden],.dual-inquiry-note[hidden]{display:none!important}
+form .online-feedback:not(:empty){margin:0;border-radius:10px;padding:14px;background:#fff3d2;color:#433719}
+form .online-feedback[data-state=success]{background:#e2f5e8;color:#164d31}
+form .online-feedback[data-state=error]{background:#ffede8;color:#762711}
+form .online-alternatives{grid-template-columns:1fr 1fr!important;gap:8px!important}
+form .online-alternatives button{background:transparent!important;color:inherit!important;border:1px solid #ad8739!important;font:700 14px/1.3 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;border-radius:10px!important;padding:8px!important}
+@media(max-width:370px){form .online-alternatives{grid-template-columns:1fr!important}}
