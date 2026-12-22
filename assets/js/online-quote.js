@@ -3,7 +3,7 @@
   const formId = 'mvkrwqgr';
   const demo = location.protocol === 'file:' && document.querySelector('#quote-demo');
   if (!demo && (!/^[a-z0-9]{6,32}$/i.test(formId) || !['gzwoood.com','www.gzwoood.com'].includes(location.hostname))) return;
-  const form = document.querySelector('form[data-packaging-brief][data-dual-inquiry-ready="true"]');
+  const form = document.querySelector('form:is([data-packaging-brief],[data-product-brief])[data-dual-inquiry-ready="true"]');
   if (!form) return;
   const actions = form.querySelector('.dual-inquiry-actions');
   const note = form.querySelector('.dual-inquiry-note');
@@ -21,6 +21,29 @@
   help.className = 'online-help';
   help.innerHTML = 'Submit directly through Formspree. No email app needed. <a href="/privacy-policy/">Privacy policy</a>';
   actions.before(send, feedback, help);
+  const productForm = form.hasAttribute('data-product-brief');
+  let reply = form.querySelector('#contactMethod');
+  if (productForm) {
+    if (!reply) {
+      const label = document.createElement('label');
+      label.className = 'online-reply';
+      label.htmlFor = 'contactMethod';
+      label.textContent = 'Email or WhatsApp for your quote *';
+      reply = document.createElement('input');
+      reply.id = reply.name = 'contactMethod';
+      reply.className = 'field';
+      reply.autocomplete = 'email';
+      reply.placeholder = 'Email or number with country code';
+      label.append(reply);
+      send.before(label);
+    } else {
+      reply.placeholder = 'Email or WhatsApp for online quotes *';
+      reply.setAttribute('aria-label', reply.placeholder);
+    }
+    reply.spellcheck = false;
+    reply.autocapitalize = 'none';
+    help.innerHTML = 'A reply address or number is required for online quotes. Sent through Formspree. <a href="/privacy-policy/">Privacy policy</a>';
+  }
   emailButton.textContent = 'Open Email App';
   emailButton.setAttribute('aria-label','Open a draft in your email app');
   wa.textContent = 'WhatsApp';
@@ -28,6 +51,27 @@
   note.textContent = 'Using WhatsApp or email? Press Send in the app. You can also write to timwu@gzwoood.com.';
   const status = form.querySelector('.form-status');
   const field = key => form.elements.namedItem(key).value.trim();
+  function productData(contact) {
+    const product = form.dataset.product || document.querySelector('h1').textContent.trim().replace(/\s+/g, ' ');
+    const qty = form.querySelector('input[type="number"]').valueAsNumber + ' pcs';
+    const data = {
+      subject: 'Packaging quote | ' + product + ' | ' + qty,
+      [contact.includes('@') ? 'email' : 'WhatsApp']: contact,
+      Product: product, Quantity: qty,
+      Destination: form.querySelector('[autocomplete="country-name"]').value.trim(),
+      Page: document.querySelector('link[rel="canonical"]').href
+    };
+    const labels = {
+      fullName:'Name', size:'Size', boxSize:'Size', requiredDate:'Delivery date',
+      weight:'Packed weight', paper:'Paper', handle:'Handle', insert:'Insert',
+      structure:'Structure', finish:'Finish', finishInput:'Finish',
+      projectDetails:'Requirements', details:'Requirements'
+    };
+    fields.forEach(el => {
+      if (labels[el.id] && el.value.trim() && !el.disabled) data[labels[el.id]] = el.value.trim();
+    });
+    return data;
+  }
   const track = name => {
     if (!demo && typeof window.gtag === 'function') window.gtag('event',name,{method:'web_form',form_id:form.id});
   };
@@ -44,8 +88,20 @@
     event.stopImmediatePropagation();
     if (busy || submitted || !form.reportValidity()) return;
     if (status) status.classList.remove('show');
-    const contact = field('Email or WhatsApp');
-    const data = {
+    const contact = productForm ? reply.value.trim() : field('Email or WhatsApp');
+    if (productForm) {
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+      const validPhone = /^\+?[\d\s().-]+$/.test(contact) && /^\d{7,15}$/.test(contact.replace(/\D/g,''));
+      const empty = fields.find(el => el.required && !el.value.trim());
+      if (empty || !(validEmail || validPhone)) {
+        const invalid = empty || reply;
+        invalid.setCustomValidity(empty ? 'Please fill in this field.' : 'Enter your email or WhatsApp number with country code for an online quote.');
+        invalid.reportValidity();
+        invalid.setCustomValidity('');
+        return;
+      }
+    }
+    const data = productForm ? productData(contact) : {
       subject: 'Packaging quote | ' + field('Product') + ' | ' + field('Order Quantity'),
       [contact.includes('@') ? 'email' : 'WhatsApp']: contact,
       Product: field('Product'), Quantity: field('Order Quantity'),
