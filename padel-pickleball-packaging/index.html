@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script defer src="/assets/js/site-analytics.js?v=20261214"></script>
+  <script defer src="/assets/js/site-analytics.js?v=20261220q"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Choose a magnetic presentation box or corrugated mailer for padel rackets and pickleball paddles. Compare inserts and request a quote with your kit dimensions.">
   <link rel="canonical" href="https://gzwoood.com/padel-pickleball-packaging/">
@@ -216,15 +216,43 @@
   <link rel="stylesheet" href="/assets/site-logo-unified.css?v=20261113">
 <link rel="stylesheet" href="/assets/mobile-nav.css?v=20261216b">
 <script defer src="/assets/js/mobile-nav.js?v=20261216"></script>
+  <link rel="stylesheet" href="/assets/online-quote.css?v=20261221p">
+  <script defer src="/assets/js/dual-inquiry.js?v=20261216a"></script>
+  <script defer src="/assets/js/online-quote.js?v=20261221p"></script>
+  <style>
+    #quote .quote-panel{max-width:1090px;display:grid;grid-template-columns:4fr 5fr;gap:5%;text-align:left;align-items:start}
+    #quote h2{font-size:clamp(32px,4vw,48px);line-height:1.08}
+    #quote .eyebrow,#quote summary{color:var(--gold)}
+    #quote summary{cursor:pointer;font-weight:700;padding:12px 0}
+    #quote .quote-checklist{grid-template-columns:1fr;margin:12px 0;gap:6px}
+    #quote .quote-checklist span{padding:8px 12px;font-size:14px}
+    #quote form,#quote .quote-pair>*{min-width:0}
+    #quote label{display:block;font-size:14px;font-weight:bold}
+    #quote input,#quote textarea,#quote select{box-sizing:border-box;width:100%;display:block;padding:12px;background:#101012;border:1px solid #545456;color:white;border-radius:9px;font:16px/1.4 Arial;margin:7px 0 16px}
+    #quote :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    #quote .quote-pair,#quote .dual-inquiry-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    #quote button{cursor:pointer;min-height:46px}
+    #quote .dual-inquiry-note{font-size:13px;text-align:center;margin:14px 0 0}
+    #quote .online-help{color:#ccc}
+    #quote form[data-dual-inquiry-ready]+.fallback{display:none}
+    #quote form:not([data-dual-inquiry-ready]){display:none}
+    @media(max-width:820px){
+      #quote .quote-panel{grid-template-columns:100%;gap:20px;padding:22px 16px}
+      #quote p{margin-bottom:10px}
+      .hero-cta{flex-wrap:wrap}
+      .hero-cta .btn:first-child{flex:1 0 100%}
+    }
+    @media(max-width:480px){#quote .quote-pair{grid-template-columns:100%;gap:0}}
+  </style>
 </head>
 <body>
   <div class="topline"><div class="shell"><span>GUANGZHOU FACTORY · CUSTOM PACKAGING</span><span>FACTORY-DIRECT · CUSTOM MADE</span></div></div>
-  <header><div class="shell"><a class="gw-header-logo" href="/" aria-label="gzwoood.com Home"><img src="/assets/gzwoood-navigation-logo-gold.png" width="480" height="214" alt="gzwoood.com - Custom Box Manufacturer" decoding="async"></a><nav><a href="/#products">Products</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav><a class="draft" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20custom%20padel%20racket%20packaging%20boxes.%20Please%20quote%20MOQ%2C%20sample%20time%2C%20production%20time%20and%20shipping%20options." target="_blank" rel="noopener noreferrer">GET PADEL QUOTE</a></div></header>
+  <header><div class="shell"><a class="gw-header-logo" href="/" aria-label="gzwoood.com Home"><img src="/assets/gzwoood-navigation-logo-gold.png" width="480" height="214" alt="gzwoood.com - Custom Box Manufacturer" decoding="async"></a><nav><a href="/#products">Products</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav><a class="draft" href="#quote">GET PADEL QUOTE</a></div></header>
   <main id="top">
     <section class="hero shell" aria-label="Padel and pickleball packaging hero">
       <div class="hero-frame">
         <img src="../assets/padel-pickleball-packaging-hero.webp" width="1680" height="946" alt="Custom padel and pickleball packaging boxes made by gzwoood">
-        <div class="hero-cta"><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20custom%20padel%20racket%20packaging%20boxes.%20Please%20quote%20MOQ%2C%20sample%20time%2C%20production%20time%20and%20shipping%20options." target="_blank" rel="noopener noreferrer">Get Padel Box Quote</a><a class="btn secondary" href="#products">Explore Box Styles</a></div>
+        <div class="hero-cta"><a class="btn" href="#quote">Get a Custom Quote</a><a class="btn secondary" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20custom%20padel%20racket%20packaging%20boxes.%20Please%20quote%20MOQ%2C%20sample%20time%2C%20production%20time%20and%20shipping%20options." target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn secondary" href="#products">Explore Box Styles</a></div>
       </div>
     </section>
     <section class="intro shell" id="solutions">
@@ -235,27 +263,27 @@
     <section class="products shell" id="products"><div class="products-head"><div><p class="eyebrow">POPULAR STRUCTURES</p><h2>Choose the packaging route that fits your product.</h2><p>Shipping one paddle at a time? Start with a corrugated mailer. For a launch kit, compare magnetic boxes with room for a grip, balls or a club card.</p></div><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20custom%20padel%20or%20pickleball%20packaging.%20Can%20you%20help%20recommend%20a%20box%20structure%20and%20quote%3F" target="_blank" rel="noopener noreferrer">Request Padel Design</a></div><div class="products-grid">
   <article class="product">
     <div class="product-image"><img src="../assets/Padel_Racket_Boxes.webp" width="1200" height="900" alt="Custom rigid padel racket packaging boxes" loading="lazy" decoding="async"></div>
-    <div class="product-content"><small>RACKET PACKAGING</small><h3>Padel Racket Boxes</h3><p>Custom rigid packaging engineered around padel rackets for protection, retail display and branded presentation.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Rigid Cardboard</span></div></div><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20custom%20Padel%20Racket%20Boxes." target="_blank" rel="noopener noreferrer">Quote Padel Racket Boxes</a></div>
+    <div class="product-content"><small>RACKET PACKAGING</small><h3>Padel Racket Boxes</h3><p>Custom rigid packaging engineered around padel rackets for protection, retail display and branded presentation.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Rigid Cardboard</span></div></div><a class="btn" href="#quote" data-box="Padel Racket Boxes">Quote Padel Racket Boxes</a></div>
   </article>
   <article class="product">
     <div class="product-image"><img src="../assets/padel-corrugated.webp" width="800" height="800" alt="Corrugated padel racket shipping box" loading="lazy" decoding="async"></div>
-    <div class="product-content"><small>CORRUGATED SHIPPING</small><h3>Corrugated Padel Racket Box</h3><p>Lightweight corrugated packaging for e-commerce shipping, designed to protect padel rackets during delivery.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Corrugated Cardboard</span></div></div><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20the%20Corrugated%20Padel%20Racket%20Box." target="_blank" rel="noopener noreferrer">Quote Corrugated Box</a><a class="btn secondary" href="/products/corrugated-padel-racket-boxes/">View Details</a></div>
+    <div class="product-content"><small>CORRUGATED SHIPPING</small><h3>Corrugated Padel Racket Box</h3><p>Lightweight corrugated packaging for e-commerce shipping, designed to protect padel rackets during delivery.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Corrugated Cardboard</span></div></div><a class="btn" href="#quote" data-box="Corrugated Padel Racket Box">Quote Corrugated Box</a><a class="btn secondary" href="/products/corrugated-padel-racket-boxes/">View Details</a></div>
   </article>
   <article class="product">
     <div class="product-image"><img src="../assets/magnetic-padel-racket-box.webp" width="800" height="800" alt="Custom magnetic padel racket box with foam insert" loading="lazy" decoding="async"></div>
-    <div class="product-content"><small>PREMIUM RIGID</small><h3>Magnetic Padel Racket Box</h3><p>Premium rigid magnetic box with a custom foam insert for secure, high-end racket presentation.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Rigid Cardboard + Foam</span></div></div><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20the%20Magnetic%20Padel%20Racket%20Box.%20Please%20quote%20MOQ%2C%20sample%20time%2C%20production%20time%20and%20shipping%20options." target="_blank" rel="noopener noreferrer">Quote Magnetic Padel Box</a><a class="btn secondary" href="/products/magnetic-padel-racket-boxes/">View Details</a></div>
+    <div class="product-content"><small>PREMIUM RIGID</small><h3>Magnetic Padel Racket Box</h3><p>Premium rigid magnetic box with a custom foam insert for secure, high-end racket presentation.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Rigid Cardboard + Foam</span></div></div><a class="btn" href="#quote" data-box="Magnetic Padel Racket Box">Quote Magnetic Padel Box</a><a class="btn secondary" href="/products/magnetic-padel-racket-boxes/">View Details</a></div>
   </article>
   <article class="product">
     <div class="product-image"><img src="../assets/padel-foam-insert.webp" width="800" height="800" alt="Pickleball paddle display box with protective foam insert" loading="lazy" decoding="async"></div>
-    <div class="product-content"><small>PROTECTIVE DISPLAY</small><h3>Pickleball Paddle Box with Foam</h3><p>High-end display box with a custom-cut foam insert for premium protection and unboxing.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Rigid Cardboard + Foam</span></div></div><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20the%20Pickleball%20Paddle%20Box%20with%20Foam.%20Please%20quote%20MOQ%2C%20sample%20time%2C%20production%20time%20and%20shipping%20options." target="_blank" rel="noopener noreferrer">Ask for Foam Insert Quote</a><a class="btn secondary" href="/products/pickleball-paddle-packaging-boxes/">View Details</a></div>
+    <div class="product-content"><small>PROTECTIVE DISPLAY</small><h3>Pickleball Paddle Box with Foam</h3><p>High-end display box with a custom-cut foam insert for premium protection and unboxing.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Rigid Cardboard + Foam</span></div></div><a class="btn" href="#quote" data-box="Pickleball Paddle Box with Foam">Ask for Foam Insert Quote</a><a class="btn secondary" href="/products/pickleball-paddle-packaging-boxes/">View Details</a></div>
   </article>
   <article class="product">
     <div class="product-image"><img src="../assets/mailer-padel-racket-box-with-foam.webp" width="1254" height="1254" alt="Mailer padel racket box with custom foam insert" loading="lazy" decoding="async"></div>
-    <div class="product-content"><small>E-COMMERCE MAILER</small><h3>Mailer Padel Racket Box with Foam</h3><p>Durable corrugated mailer with foam protection for shipping rackets, starter kits and gift sets.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Corrugated Cardboard + Foam</span></div></div><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20the%20Mailer%20Padel%20Racket%20Box%20with%20Foam.%20Please%20quote%20MOQ%2C%20sample%20time%2C%20production%20time%20and%20shipping%20options." target="_blank" rel="noopener noreferrer">Get Mailer Box Price</a><a class="btn secondary" href="/products/padel-racket-mailer-boxes-with-foam/">View Details</a></div>
+    <div class="product-content"><small>E-COMMERCE MAILER</small><h3>Mailer Padel Racket Box with Foam</h3><p>Durable corrugated mailer with foam protection for shipping rackets, starter kits and gift sets.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Corrugated Cardboard + Foam</span></div></div><a class="btn" href="#quote" data-box="Mailer Padel Racket Box with Foam">Get Mailer Box Price</a><a class="btn secondary" href="/products/padel-racket-mailer-boxes-with-foam/">View Details</a></div>
   </article>
   <article class="product">
     <div class="product-image"><img src="../assets/padel-luxury-magnetic.webp" width="800" height="800" alt="Luxury magnetic padel racket gift box" loading="lazy" decoding="async"></div>
-    <div class="product-content"><small>LUXURY GIFT SET</small><h3>Luxury Magnetic Padel Box</h3><p>Presentation-ready rigid gift packaging with a secure magnetic closure and custom insert options.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Rigid Cardboard</span></div></div><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20the%20Luxury%20Magnetic%20Padel%20Box.%20Please%20quote%20MOQ%2C%20sample%20time%2C%20production%20time%20and%20shipping%20options." target="_blank" rel="noopener noreferrer">Quote Luxury Padel Box</a><a class="btn secondary" href="/products/magnetic-padel-racket-boxes/">View Magnetic Details</a></div>
+    <div class="product-content"><small>LUXURY GIFT SET</small><h3>Luxury Magnetic Padel Box</h3><p>Presentation-ready rigid gift packaging with a secure magnetic closure and custom insert options.</p><div class="product-specs"><div><span class="spec-label">MOQ</span><span class="spec-value">200 pcs</span></div><div><span class="spec-label">LEAD TIME</span><span class="spec-value">12–18 working days</span></div><div><span class="spec-label">MATERIAL</span><span class="spec-value">Rigid Cardboard</span></div></div><a class="btn" href="#quote" data-box="Luxury Magnetic Padel Box">Quote Luxury Padel Box</a><a class="btn secondary" href="/products/magnetic-padel-racket-boxes/">View Magnetic Details</a></div>
   </article>
 </div>    </section>
     <section class="selection-guide shell" id="structure-comparison">
@@ -341,9 +369,49 @@
         <details><summary>How long does sampling and production take?</summary><p>Sampling is usually 3–5 working days after artwork and specifications are confirmed. Bulk production is usually 12–18 working days depending on quantity and complexity.</p></details>
       </div>
     </section>
-    <section class="quote shell" id="quote"><div class="quote-panel"><p class="eyebrow">START YOUR PADEL PACKAGING PROJECT</p><h2>A useful quotation starts with six details.</h2><p>Share the information below and our team will recommend a practical structure, material combination and insert solution.</p><div class="quote-checklist" aria-label="Information to include with your quote request"><span>Racket or paddle dimensions</span><span>Preferred box structure</span><span>Insert type and accessories</span><span>Artwork and finishing</span><span>Quantity and destination</span><span>Required delivery date</span></div><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20custom%20racket%20packaging.%0A%0ARacket%20or%20paddle%20dimensions%3A%20%5Bplease%20fill%5D%0APreferred%20box%20structure%3A%20%5Bplease%20fill%5D%0AInsert%20type%20and%20accessories%3A%20%5Bplease%20fill%5D%0AArtwork%20and%20finishing%3A%20%5Bplease%20fill%5D%0AOrder%20quantity%20and%20destination%3A%20%5Bplease%20fill%5D%0ARequired%20delivery%20date%3A%20%5Bplease%20fill%5D" target="_blank" rel="noopener noreferrer">Quote via WhatsApp</a> <a class="btn" style="margin-top:8px" href="mailto:timwu@gzwoood.com?subject=Racket%20or%20paddle%20box%20quote&amp;body=Dimensions%3A%20%0D%0AStructure%3A%20%0D%0AInsert%20and%20accessories%3A%20%0D%0AArtwork%3A%20%0D%0AQuantity%20and%20destination%3A%20%0D%0ADelivery%20date%3A%20">Quote by Email</a><p class="quote-note">WhatsApp will open with these fields ready to complete. You can edit the message before sending.</p></div></section>
+    <section class="quote shell" id="quote"><div class="quote-panel">
+      <div>
+        <p class="eyebrow">PADEL &amp; PICKLEBALL</p>
+        <h2>Get a quote for your racket or paddle box</h2>
+        <p>Start with your quantity and delivery country. If you’re still choosing a box, tell us how you plan to ship or display your product.</p>
+        <p>Standard MOQ: 200 boxes per size and design. For better unit pricing, ask us to compare 500 or more.</p>
+        <details><summary>What helps us quote more accurately?</summary><div class="quote-checklist" aria-label="Information to include with your quote request"><span>Racket or paddle dimensions</span><span>Preferred box structure</span><span>Insert type and accessories</span><span>Artwork and finishing</span><span>Quantity and destination</span><span>Required delivery date</span></div></details>
+      </div>
+      <form method="post" id="padelQuote" data-product-brief data-product="Padel &amp; Pickleball Packaging">
+        <label for="structure">Packaging type</label>
+        <select id="structure" name="structure">
+          <option>Help me choose</option>
+          <option>Padel Racket Boxes</option>
+          <option>Corrugated Padel Racket Box</option>
+          <option>Magnetic Padel Racket Box</option>
+          <option>Pickleball Paddle Box with Foam</option>
+          <option>Mailer Padel Racket Box with Foam</option>
+          <option>Luxury Magnetic Padel Box</option>
+          <option>Drawer rigid box</option>
+          <option>Collapsible magnetic box</option>
+        </select>
+        <div class="quote-pair">
+          <div><label for="quantity">Quantity (boxes) *</label><input type="number" min="200" required name="quantity" id="quantity" placeholder="Minimum 200"></div>
+          <div><label for="destination">Delivery country *</label><input required name="destination" id="destination" autocomplete="country-name" pattern=".*\S.*" placeholder="Country"></div>
+        </div>
+        <label for="contactMethod">Email or WhatsApp for online quotes *</label>
+        <input name="contactMethod" id="contactMethod" autocomplete="email">
+        <label for="projectDetails">Project details (optional)</label>
+        <textarea name="projectDetails" id="projectDetails" rows="3" placeholder="Racket size, accessories, logo or target delivery date"></textarea>
+        <button class="btn" type="submit">WhatsApp</button>
+      </form>
+      <div class="fallback"><a class="btn" href="https://wa.me/8613189018213?text=Hello%2C%20I%27m%20interested%20in%20custom%20racket%20packaging.%0A%0ARacket%20or%20paddle%20dimensions%3A%20%5Bplease%20fill%5D%0APreferred%20box%20structure%3A%20%5Bplease%20fill%5D%0AInsert%20type%20and%20accessories%3A%20%5Bplease%20fill%5D%0AArtwork%20and%20finishing%3A%20%5Bplease%20fill%5D%0AOrder%20quantity%20and%20destination%3A%20%5Bplease%20fill%5D%0ARequired%20delivery%20date%3A%20%5Bplease%20fill%5D" target="_blank" rel="noopener noreferrer">Quote via WhatsApp</a> <a class="btn" style="margin-top:8px" href="mailto:timwu@gzwoood.com?subject=Racket%20or%20paddle%20box%20quote&amp;body=Dimensions%3A%20%0D%0AStructure%3A%20%0D%0AInsert%20and%20accessories%3A%20%0D%0AArtwork%3A%20%0D%0AQuantity%20and%20destination%3A%20%0D%0ADelivery%20date%3A%20">Quote by Email</a><p class="quote-note">WhatsApp will open with these fields ready to complete. You can edit the message before sending.</p></div>
+    </div></section>
   </main>
   <footer><div class="shell">© 2026 gzwoood.com · Custom packaging manufacturer in Guangzhou</div></footer>
+  <script>
+    document.querySelectorAll('[data-box]').forEach(link => {
+      link.addEventListener('click', () => {
+        const field = document.getElementById('structure');
+        if (!field.disabled) field.value = link.dataset.box;
+      });
+    });
+  </script>
   <script id="ga4-padel-page-tracking">
     (function(){
       function sendGaEvent(eventName, params) {
