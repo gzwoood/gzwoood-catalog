@@ -598,6 +598,7 @@
 <link rel="stylesheet" href="/assets/mobile-nav.css?v=20261216b">
 <script defer src="/assets/js/mobile-nav.js?v=20261216"></script>
 <link rel="stylesheet" href="/assets/online-quote.css?v=20261220">
+<link rel="stylesheet" href="/assets/card-quote.css?v=1">
 </head>
 
 <body>
@@ -2062,5 +2063,27 @@
   <!-- Deployment refresh: 2026-07-07 -->
   <script src="/assets/js/dual-inquiry.js?v=20261214b" defer></script>
 <script defer src="/assets/js/online-quote.js?v=20261220"></script>
+<template id="cqTemplate"><dialog id="cardQuote" aria-labelledby="cqTitle" aria-describedby="cqName">
+  <button type="button" class="cq-close" aria-label="Close quote" autofocus>×</button>
+  <h2 id="cqTitle">Request a custom quote</h2>
+  <div class="cq-item"><img alt="" width="76" height="76"><div><strong id="cqName"></strong><small id="cqMin"></small></div></div>
+  <form id="cardInquiry" method="dialog">
+    <div class="cq-row">
+      <label>Quantity (pcs) *<input type="number" name="units" required inputmode="numeric" placeholder="e.g. 500"></label>
+      <label>Delivery country *<input name="destination" required autocomplete="country-name" placeholder="Country" pattern=".*\S.*"></label>
+    </div>
+    <label>Email or WhatsApp for online quotes *<input name="reply" autocomplete="email" autocapitalize="none" placeholder="Email or number with country code"></label>
+    <label>Project details (optional)<textarea name="notes" rows="2" maxlength="1200" placeholder="Size, logo, insert or delivery date"></textarea></label>
+    <p role="status" tabindex="-1"></p>
+    <button class="cq-send" type="submit" value="web">Submit Inquiry</button>
+    <small>Sent through Formspree. <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></small>
+    <div class="cq-row">
+      <button type="submit" value="whatsapp">WhatsApp</button>
+      <button type="submit" value="email">Open Email App</button>
+    </div>
+    <small>Using WhatsApp or email? Press Send in the app.</small>
+  </form>
+</dialog></template>
+<script defer src="/assets/js/card-quote.js?v=1"></script>
 </body>
 </html>

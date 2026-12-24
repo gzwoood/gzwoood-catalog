@@ -1,0 +1,23 @@
+html:has(#cardQuote[open]) {overflow:hidden}
+#cardQuote {box-sizing:border-box;margin:auto;width:min(500px,94vw);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:#101010;color:#fff;border:1px solid #655331;border-radius:20px;padding:24px;color-scheme:dark;font:15px/1.4 Arial,sans-serif}
+#cardQuote::backdrop {background:rgba(0,0,0,.77)}
+#cardQuote h2 {margin:0 40px 18px 0;font:700 25px/1.15 Arial,sans-serif;letter-spacing:-.6px}
+#cardQuote .cq-item {display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #39352d}
+#cardQuote img {width:76px;height:76px;object-fit:contain;background:white;border-radius:10px;flex:none}
+#cardQuote small {display:block;font:13px/1.4 Arial,sans-serif;color:#ccc;text-align:center}
+#cardQuote .cq-item small {text-align:left;color:#e4be6a;margin-top:5px}
+#cardQuote a {text-decoration:underline;color:inherit}
+#cardQuote form {display:grid;gap:12px}
+#cardQuote .cq-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#cardQuote label {display:block;font-size:14px;font-weight:bold;min-width:0}
+#cardQuote :is(input,textarea) {box-sizing:border-box;display:block;width:100%;padding:10px;margin-top:5px;min-height:44px;background:#1c1c1c;color:#fff;font:16px/1.35 Arial;border:1px solid #555;border-radius:9px;resize:vertical}
+#cardQuote button {cursor:pointer;min-height:44px;border:1px solid #a68b53;border-radius:10px;color:#fff;background:transparent;font:700 14px Arial}
+#cardQuote .cq-close {position:absolute;right:8px;top:8px;width:44px;font-size:28px;border:none}
+#cardQuote .cq-send {background:#d8b15b;color:#101010;font-size:16px;min-height:48px}
+#cardQuote button:hover {border-color:#fff;background:#463822;color:#fff}
+#cardQuote :focus-visible {outline:2px solid #deb75e;outline-offset:2px}
+#cardQuote p {margin:0;color:#ffdb90}
+#cardQuote p:empty,#cardQuote .done>:not(p) {display:none}
+#cardQuote .done p {color:#aaebbc}
+@media(max-width:480px){#cardQuote{padding:18px 15px}#cardQuote h2{font-size:21px}#cardQuote label,#cardQuote button{font-size:13px}}
+@media(max-width:359px){#cardQuote .cq-row{grid-template-columns:100%}}
