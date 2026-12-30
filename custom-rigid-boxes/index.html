@@ -18,6 +18,7 @@
   <script defer src="/assets/js/dual-inquiry.js?v=20261216a"></script><script defer src="/assets/js/online-quote.js?v=20261221p"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://gzwoood.com/custom-rigid-boxes/","name":"Custom Rigid Boxes with Logo | Wholesale Gift Boxes | GZ Woood","description":"Compare magnetic, folding, lid and base, drawer and book-style rigid boxes. Get a custom quote for 200 or more boxes with your logo, size and finish.","image":"https://gzwoood.com/assets/luxury_box.webp","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Magnetic boxes","url":"https://gzwoood.com/custom-magnetic-gift-boxes/"},{"@type":"ListItem","position":2,"name":"Lid and base boxes","url":"https://gzwoood.com/custom-lid-base-boxes/"},{"@type":"ListItem","position":3,"name":"Drawer boxes","url":"https://gzwoood.com/custom-drawer-boxes/"},{"@type":"ListItem","position":4,"name":"Book-style boxes","url":"https://gzwoood.com/decorative-faux-book-boxes/"}]}}</script>
   <style>
+    #quoteForm{scroll-margin-top:104px}
     :root{--black:#090909;--panel:#111;--ink:#171717;--muted:#6d6a64;--gold:#d2aa4d;--gold-dark:#8b691c;--line:#ddd7cb;--paper:#f6f3ed;--white:#fff;--radius:22px;--shadow:0 20px 60px rgba(0,0,0,.1)}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif;background:var(--white)}a{color:inherit}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-dark);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:28px;height:2px;background:currentColor}.site-head{position:sticky;top:0;z-index:20;background:rgba(9,9,9,.96);border-bottom:1px solid #262626}.nav{min-height:82px;display:flex;align-items:center;gap:34px}.gw-header-logo{margin-right:auto}.gw-header-logo img{display:block;width:230px;height:auto}.nav-links{display:flex;gap:26px}.nav-links a{color:#fff;text-decoration:none;font-size:.93rem;font-weight:700}.nav-links a:hover{color:var(--gold)}.nav-cta,.button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:#090909;text-decoration:none;font-weight:800}.button.secondary{background:transparent;color:#fff;border-color:#777}.button.light{background:#fff;border-color:#fff}.button.outline{background:transparent;border-color:#bbb;color:var(--ink)}
     section{padding:72px 0;scroll-margin-top:80px}h1,h2,h3,p,figure{margin:0}h1,h2{letter-spacing:-.045em;line-height:1.06;margin:14px 0 22px;text-wrap:balance}h1{font-size:clamp(42px,4.8vw,70px)}h2{font-size:clamp(32px,3.4vw,50px)}h3{font-size:22px;line-height:1.2;margin:18px 0 10px}
@@ -83,6 +84,7 @@
   </div></section>
   <section class="wrap faq">
     <div class="eyebrow">Wholesale orders</div><h2>Comparing rigid box quotes</h2>
+    <p>Have two prices in hand? Use our <a href="/blog/custom-rigid-boxes-cost/#compare">rigid box cost comparison</a> to include tooling, freight and assembly.</p>
     <details open><summary>What changes the price of a custom rigid box?</summary><p>Box size, board thickness, wrap, print coverage, finishing and assembly all affect cost. For a fair comparison, keep the size, artwork and order quantity the same. Ask for the cost of a foil logo separately and compare freight to the same destination.</p></details>
     <details><summary>Can I compare 200, 500 and 1,000 boxes?</summary><p>Yes. Enter your starting quantity and list the other quantities in the brief. Our standard minimum is 200 per size and design. At 500 or more, setup costs are spread over more boxes. Selected 100-piece trials may be available at a higher unit cost. <a href="/contact/">Check trial availability</a>.</p></details>
     <details><summary>Which dimensions should I send?</summary><p>Send product length × width × height in mm or inches. Label any existing box size as inside or outside. For example, for a 200 × 120 × 50 mm interior, we estimate 209 × 129 × 59 mm outside for a lid and base box and 215 × 127 × 56 mm for an assembled magnetic box. Confirm the final size on the drawing. <a href="/blog/how-to-measure-box-dimensions/#outside-size">See the measurement guide</a>.</p></details>
@@ -94,13 +96,17 @@
     <form method="post" id="quoteForm" data-product-brief data-product="Custom rigid boxes">
       <label>What goes in each box? *<textarea required id="projectDetails" name="projectDetails" rows="3" placeholder="e.g. Perfume set, 450 g. Gold foil logo. Compare 500 and 1,000 boxes."></textarea></label>
       <div class="fields"><label>Quantity (boxes) *<input id="quantity" name="quantity" required type="number" min="200" step="1" placeholder="Minimum 200"></label><label>Destination country *<input required id="destination" name="destination" autocomplete="country-name" pattern=".*\S.*" placeholder="Country"></label></div>
-      <label>Box style<select id="structure" name="structure"><option>Recommend a style</option><option>Fixed magnetic box</option><option>Folding magnetic box</option><option>Lid and base box</option><option>Drawer box</option><option>Book-style box</option><option>Compare two styles</option></select></label>
+      <label>Box style<select id="structure" name="structure"><option>Recommend a style</option><option>Fixed magnetic box</option><option>Folding magnetic box</option><option>Lid and base box</option><option>Drawer box</option><option>Book-style box</option><option>Compare two styles</option><option>Fixed vs folding magnetic boxes</option></select></label>
       <label>Product dimensions (optional)<input id="boxSize" name="boxSize" placeholder="L × W × H in mm or inches"></label>
       <button class="button" type="submit">Send via WhatsApp</button>
     </form>
   </div></section>
 </main>
   <script>
+    const styleField = document.getElementById('structure');
+    if (new URLSearchParams(location.search).get('compare') === 'magnetic' && styleField.selectedIndex === 0) {
+      styleField.value = 'Fixed vs folding magnetic boxes';
+    }
     document.querySelectorAll('[data-choice]').forEach(link => link.addEventListener('click', () => {
       document.getElementById('structure').value = link.dataset.choice;
     }));
